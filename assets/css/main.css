@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Open-Sans';
-    src: url('../fonts/open-sans/Open-Sans.woff2') format('woff2');
+    src: url('../fonts/open-sans/open-sans.woff2') format('woff2');
 }
 
 * {
@@ -103,9 +103,115 @@ body {
     cursor: pointer;
 }
 
-/* Slider: pics or videos or both */
-.WPS-IMAGE{
+/* Slider */
+#WP-slider {
+    background-color: #16191b;
+}
+
+#WP-slider .carousel-inner {
+    overflow: hidden;
+}
+
+#WP-slider .WPS-IMAGE {
     height: 93vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+#WP-slider .carousel-fade .carousel-item {
+    transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+#WP-slider .carousel-fade .active.carousel-item-left,
+#WP-slider .carousel-fade .active.carousel-item-right {
+    transition: opacity 0s 1.2s;
+}
+
+#WP-slider .carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 45%, rgba(10, 15, 20, .6));
+    pointer-events: none;
+}
+
+#WP-slider .carousel-caption {
+    bottom: 3.5rem;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .25);
+}
+
+#WP-slider .carousel-caption h5 {
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    font-weight: 300;
+    letter-spacing: .12em;
+}
+
+#WP-slider .carousel-caption p {
+    font-size: .8rem;
+    letter-spacing: .16em;
+}
+
+#WP-slider .carousel-control-prev,
+#WP-slider .carousel-control-next {
+    width: 9%;
+    opacity: .65;
+    transition: opacity .3s ease;
+}
+
+#WP-slider .carousel-control-prev:hover,
+#WP-slider .carousel-control-next:hover,
+#WP-slider .carousel-control-prev:focus,
+#WP-slider .carousel-control-next:focus {
+    opacity: 1;
+}
+
+#WP-slider .carousel-control-prev-icon,
+#WP-slider .carousel-control-next-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+    background-color: rgba(15, 20, 25, .18);
+    background-size: 40%;
+}
+
+#WP-slider .carousel-indicators {
+    bottom: 1rem;
+    align-items: center;
+}
+
+#WP-slider .carousel-indicators li {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    margin-left: 6px;
+    border: 0;
+    border-radius: 999px;
+    opacity: .45;
+    transition: width .4s ease, opacity .4s ease;
+}
+
+#WP-slider .carousel-indicators li::before {
+    content: "";
+    position: absolute;
+    inset: -10px 0;
+}
+
+#WP-slider .carousel-indicators .active {
+    width: 30px;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #WP-slider .carousel-fade .carousel-item,
+    #WP-slider .carousel-fade .active.carousel-item-left,
+    #WP-slider .carousel-fade .active.carousel-item-right,
+    #WP-slider .carousel-control-prev,
+    #WP-slider .carousel-control-next,
+    #WP-slider .carousel-indicators li {
+        transition: none;
+    }
 }
 /* Shopping tools : ✔ */
 
@@ -313,9 +419,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -324,8 +430,8 @@ body {
 }
 
 #WPLMS-lc>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -373,9 +479,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -384,8 +490,8 @@ body {
 }
 
 #WPLMS-lx>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -433,9 +539,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 3.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -444,8 +550,8 @@ body {
 }
 
 #WPLMS-es>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -490,9 +596,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -501,12 +607,12 @@ body {
 }
 
 #WPLMS-nx>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
-/* Color : -change car's color/img  */
+/* Color selector */
 
 #WP-color {
     width: 100%;
@@ -569,6 +675,26 @@ body {
     width: 2rem;
     height: 2rem;
     border-radius: 15%;
+}
+
+#WPCM-color > button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#WPCM-color > button > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#WPCM-color > button[aria-pressed="true"],
+#WPCM-color > button:focus-visible {
+    outline: 2px solid #545;
+    outline-offset: 4px;
 }
 
 #WPCMC-white:hover {
@@ -714,9 +840,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -725,8 +851,8 @@ body {
 }
 
 #WPOMS-app>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -774,9 +900,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -785,8 +911,8 @@ body {
 }
 
 #WPOMS-service>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -834,9 +960,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 3.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -845,8 +971,8 @@ body {
 }
 
 #WPOMS-owner>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -891,9 +1017,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -902,8 +1028,8 @@ body {
 }
 
 #WPOMS-give>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 /* Discover: ✔ */
@@ -991,9 +1117,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -1002,8 +1128,8 @@ body {
 }
 
 #WPDMS-idea>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -1049,9 +1175,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -1060,8 +1186,8 @@ body {
 }
 
 #WPDMS-plus>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -1107,9 +1233,9 @@ body {
     width: 10rem;
     height: 3rem;
     margin-top: 7.5%;
-    background-color: #fff;
-    border: none;
-    color: #000;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: 400;
@@ -1118,8 +1244,8 @@ body {
 }
 
 #WPDMS-special>div>button:hover {
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0);
+    color: #000;
+    background-color: #fff;
     border: 2px solid #fff;
 }
 
@@ -1130,7 +1256,7 @@ body {
     display: grid;
     justify-items: center;
     background-color: #000;
-} 
+}
 #WPF-main {
     width: 85rem;
     display: grid;
@@ -1197,7 +1323,7 @@ body {
     grid-row: 3/4;
     grid-column: 3/4;
 }
-#WPFM-help{    
+#WPFM-help{
     grid-row: 3/4;
     grid-column: 4/5;
 }

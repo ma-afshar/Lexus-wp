@@ -1,0 +1,13 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local caches and logs
+.sass-cache/
+*.log
+
+# Local environment settings
+.env
+.env.*
+!.env.example

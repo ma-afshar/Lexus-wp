@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="images/favicon.ico">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
     <title>Lexus | Experience Amazing</title>
-    <link rel="stylesheet" href="fonts/fontawesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <script src="js/jquery-3.5.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <script src="assets/vendor/jquery/jquery-3.5.1.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/color-selector.js" defer></script>
+    <script src="assets/js/animations.js" defer></script>
 </head>
 
 <body>
@@ -19,7 +22,7 @@
         <div id="WPH-main">
             <div id="WPHM-logo">
                 <a href="#">
-                    <img src="images/header/logo.png" alt="Lexus logo">
+                    <img src="assets/images/header/logo.png" alt="Lexus logo">
                 </a>
             </div>
             <div id="WPHM-menu">
@@ -43,7 +46,7 @@
     </header>
     <!-- Slider -->
     <section id="WP-slider">
-        <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel">
+        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-ride="carousel" data-interval="6500" aria-label="Featured Lexus models">
             <ol class="carousel-indicators">
                 <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
                 <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
@@ -53,35 +56,35 @@
             </ol>
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img src="images/slider/slider-1.jpg" class="d-block w-100 WPS-IMAGE">
+                    <img src="assets/images/slider/slider-1.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus ES" fetchpriority="high">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 ES</h5>
                         <p>BOLDLY STYLED. METICULOUSLY REFINED.</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="images/slider/slider-2.jpg" class="d-block w-100 WPS-IMAGE">
+                    <img src="assets/images/slider/slider-2.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus LC">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 LC</h5>
                         <p>BOLDLY STYLED. METICULOUSLY REFINED.</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="images/slider/slider-3.jpg" class="d-block w-100 WPS-IMAGE">
+                    <img src="assets/images/slider/slider-3.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus RC">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 RC</h5>
                         <p>BOLDLY STYLED. METICULOUSLY REFINED.</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="images/slider/slider-4.jpg" class="d-block w-100 WPS-IMAGE">
+                    <img src="assets/images/slider/slider-4.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus NX">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 NX</h5>
                         <p>BOLDLY STYLED. METICULOUSLY REFINED.</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="images/slider/slider-5.jpg" class="d-block w-100 WPS-IMAGE">
+                    <img src="assets/images/slider/slider-5.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus RX">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 RX</h5>
                         <p>BOLDLY STYLED. METICULOUSLY REFINED.</p>
@@ -107,25 +110,25 @@
             <div id="WPStM-option">
                 <div id="WPStMO-build">
                     <a href="#">
-                        <img src="images/shopping-tools/Build.jpg">
+                        <img src="assets/images/shopping-tools/build.jpg">
                         <h3>BUILD YOUR LEXUS</h3>
                     </a>
                 </div>
                 <div id="WPStMO-find">
                     <a href="#">
-                        <img src="images/shopping-tools/Find.jpg">
+                        <img src="assets/images/shopping-tools/find.jpg">
                         <h3>FIND A DEALER</h3>
                     </a>
                 </div>
                 <div id="WPStMO-offer">
                     <a href="#">
-                        <img src="images/shopping-tools/Offer.jpg">
+                        <img src="assets/images/shopping-tools/offer.jpg">
                         <h3>OFFERS</h3>
                     </a>
                 </div>
                 <div id="WPStMO-compare">
                     <a href="#">
-                        <img src="images/shopping-tools/Compare.jpg">
+                        <img src="assets/images/shopping-tools/compare.jpg">
                         <h3>COMPARE</h3>
                     </a>
                 </div>
@@ -190,13 +193,23 @@
                     restyled for the model year, the new Lexus RC coupe is stunning.
                 </p>
             </div>
-            <div id="WPCM-car"></div>
-            <div id="WPCM-color">
-                <img id="WPCMC-white" src="images/color/white.png" alt="GSF-WHITE">
-                <img id="WPCMC-black" src="images/color/black.png" alt="GSF-BLACK">
-                <img id="WPCMC-blue" src="images/color/blue.png" alt="GSF-BLUE">
-                <img id="WPCMC-red" src="images/color/red.png" alt="GSF-RED">
-                <img id="WPCMC-yellow" src="images/color/yellow.png" alt="GSF-YELLOW">
+            <div id="WPCM-car" role="img" aria-label="Lexus GS F in white"></div>
+            <div id="WPCM-color" role="group" aria-label="Car color">
+                <button id="WPCMC-white" type="button" data-color="white" aria-label="White" aria-pressed="true">
+                    <img src="assets/images/color/white.png" alt="">
+                </button>
+                <button id="WPCMC-black" type="button" data-color="black" aria-label="Black" aria-pressed="false">
+                    <img src="assets/images/color/black.png" alt="">
+                </button>
+                <button id="WPCMC-blue" type="button" data-color="blue" aria-label="Blue" aria-pressed="false">
+                    <img src="assets/images/color/blue.png" alt="">
+                </button>
+                <button id="WPCMC-red" type="button" data-color="red" aria-label="Red" aria-pressed="false">
+                    <img src="assets/images/color/red.png" alt="">
+                </button>
+                <button id="WPCMC-yellow" type="button" data-color="yellow" aria-label="Yellow" aria-pressed="false">
+                    <img src="assets/images/color/yellow.png" alt="">
+                </button>
             </div>
         </div>
     </section>
