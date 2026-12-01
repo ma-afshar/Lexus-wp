@@ -112,10 +112,34 @@ body {
     overflow: hidden;
 }
 
-#WP-slider .WPS-IMAGE {
+#WP-slider .WPS-IMAGE,
+#WP-slider .WPS-VIDEO {
     height: 93vh;
     object-fit: cover;
     object-position: center;
+}
+
+#WP-slider .carousel-video-toggle {
+    position: absolute;
+    right: 11%;
+    bottom: 1.5rem;
+    z-index: 3;
+    padding: .6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 999px;
+    background: rgba(15, 20, 25, .65);
+    color: #fff;
+    font-size: .75rem;
+    cursor: pointer;
+}
+
+#WP-slider .carousel-video-toggle:hover {
+    background: rgba(15, 20, 25, .9);
+}
+
+#WP-slider .carousel-video-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 
 #WP-slider .carousel-fade .carousel-item {

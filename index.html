@@ -14,6 +14,7 @@
     <script src="assets/vendor/bootstrap/js/bootstrap.min.js"></script>
     <script src="assets/js/color-selector.js" defer></script>
     <script src="assets/js/animations.js" defer></script>
+    <script src="assets/js/hero-video.js" defer></script>
 </head>
 
 <body>
@@ -53,9 +54,21 @@
                 <li data-target="#carouselExampleCaptions" data-slide-to="2"></li>
                 <li data-target="#carouselExampleCaptions" data-slide-to="3"></li>
                 <li data-target="#carouselExampleCaptions" data-slide-to="4"></li>
+                <li data-target="#carouselExampleCaptions" data-slide-to="5"></li>
             </ol>
             <div class="carousel-inner">
-                <div class="carousel-item active">
+                <div class="carousel-item active" data-interval="12000">
+                    <video class="d-block w-100 WPS-VIDEO" muted playsinline loop preload="metadata" poster="assets/images/slider/slider-1.jpg" aria-label="Lexus showcase video">
+                        <source src="assets/videos/slider-v1.mp4" type="video/mp4">
+                        <img src="assets/images/slider/slider-1.jpg" alt="Lexus showcase">
+                    </video>
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>EXPERIENCE AMAZING</h5>
+                        <p>DESIGN. CRAFTSMANSHIP. INNOVATION.</p>
+                    </div>
+                    <button class="carousel-video-toggle" type="button" aria-label="Play video">Play video</button>
+                </div>
+                <div class="carousel-item">
                     <img src="assets/images/slider/slider-1.jpg" class="d-block w-100 WPS-IMAGE" alt="Lexus ES" fetchpriority="high">
                     <div class="carousel-caption d-none d-md-block">
                         <h5>THE 2021 ES</h5>
