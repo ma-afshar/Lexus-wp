@@ -223,8 +223,26 @@ body {
 }
 
 #WP-slider .carousel-indicators .active {
-    width: 30px;
+    width: 48px;
     opacity: 1;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, .45);
+}
+
+/* Progress fill: runs for the slide's display time (--slide-duration set by slider-progress.js) */
+#WP-slider .carousel-indicators .active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: #fff;
+    transform-origin: left center;
+    animation: slider-progress var(--slide-duration, 6500ms) linear forwards;
+}
+
+@keyframes slider-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -235,6 +253,10 @@ body {
     #WP-slider .carousel-control-next,
     #WP-slider .carousel-indicators li {
         transition: none;
+    }
+
+    #WP-slider .carousel-indicators .active::after {
+        animation: none;
     }
 }
 /* Shopping tools : ✔ */
@@ -1438,4 +1460,170 @@ body {
     font-weight: 100;
     margin-bottom: 8px;
     list-style-type: none;
+}
+
+/* Footer social icons: brand colours on hover/focus */
+#WP-footer #WPFM-header a {
+    transition: color .25s ease, transform 250ms ease;
+}
+
+#WPFMH-facebook > a:hover,
+#WPFMH-facebook > a:focus-visible { color: #1877f2; }
+
+#WPFMH-twitter > a:hover,
+#WPFMH-twitter > a:focus-visible { color: #1da1f2; }
+
+#WPFMH-youtube > a:hover,
+#WPFMH-youtube > a:focus-visible { color: #ff0000; }
+
+#WPFMH-pinterest > a:hover,
+#WPFMH-pinterest > a:focus-visible { color: #e60023; }
+
+/* Instagram's brand colour is a gradient, applied to the glyph */
+#WPFMH-instagram > a:hover,
+#WPFMH-instagram > a:focus-visible {
+    color: transparent;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Keep brand colours at full strength (animations.css dims hovered icons) */
+#WP-footer #WPFM-header a:hover,
+#WP-footer #WPFM-header a:focus-visible {
+    opacity: 1;
+}
+
+/* Footer column titles: underline */
+#WPFM-brand > ul > li:first-child,
+#WPFM-warranty > ul > li:first-child,
+#WPFM-help > ul > li:first-child {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #fff;
+}
+
+/* Footer link items: pointer cursor + hover effect (column titles excluded) */
+#WPFM-menu > ul > li,
+#WPFM-brand > ul > li:not(:first-child),
+#WPFM-warranty > ul > li:not(:first-child),
+#WPFM-help > ul > li:not(:first-child) {
+    cursor: pointer;
+    transition: color .25s ease, text-shadow .25s ease;
+}
+
+#WPFM-menu > ul > li:hover,
+#WPFM-brand > ul > li:not(:first-child):hover,
+#WPFM-warranty > ul > li:not(:first-child):hover,
+#WPFM-help > ul > li:not(:first-child):hover {
+    color: #c9a96e;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-shadow: 0 0 8px rgba(201, 169, 110, .45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #WPFM-menu > ul > li,
+    #WPFM-brand > ul > li:not(:first-child),
+    #WPFM-warranty > ul > li:not(:first-child),
+    #WPFM-help > ul > li:not(:first-child) {
+        transition: color .25s ease, text-shadow .25s ease, transform .25s ease;
+    }
+
+    #WPFM-menu > ul > li:hover,
+    #WPFM-brand > ul > li:not(:first-child):hover,
+    #WPFM-warranty > ul > li:not(:first-child):hover,
+    #WPFM-help > ul > li:not(:first-child):hover {
+        transform: translateX(4px);
+    }
+}
+
+/* Header search bar */
+#WPH-main,
+#WPHM-search {
+    overflow: visible;
+}
+
+#WPHM-search > form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#WPHM-search input[type="search"] {
+    width: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    font-size: 14px;
+    outline: none;
+    opacity: 0;
+    transition: width .35s ease, opacity .25s ease, border-color .25s ease, padding .35s ease;
+}
+
+#WPHM-search.is-open input[type="search"] {
+    width: min(100%, 18rem);
+    padding: .25rem .5rem;
+    border-bottom-color: #000;
+    opacity: 1;
+}
+
+#WPHM-search > form > button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+#WPHS-results {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    width: min(22rem, 90vw);
+    max-height: 60vh;
+    margin: 0;
+    padding: .25rem 0;
+    overflow-y: auto;
+    list-style: none;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+    z-index: 20;
+}
+
+#WPHS-results[hidden] {
+    display: none;
+}
+
+#WPHS-results li {
+    padding: .6rem 1rem;
+    font-size: 13px;
+    color: #000;
+    cursor: pointer;
+}
+
+#WPHS-results li small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#WPHS-results li[aria-selected="true"],
+#WPHS-results li:hover {
+    background: #f0f0f0;
+}
+
+#WPHS-results li.is-empty {
+    color: #777;
+    cursor: default;
+}
+
+#WPHS-results mark {
+    padding: 0;
+    background: #ffe9a8;
+}
+
+.search-hit {
+    outline: 3px solid #c9a96e;
+    outline-offset: 6px;
 }

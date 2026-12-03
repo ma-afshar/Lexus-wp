@@ -15,6 +15,8 @@
     <script src="assets/js/color-selector.js" defer></script>
     <script src="assets/js/animations.js" defer></script>
     <script src="assets/js/hero-video.js" defer></script>
+    <script src="assets/js/slider-progress.js" defer></script>
+    <script src="assets/js/search.js" defer></script>
 </head>
 
 <body>
@@ -39,15 +41,18 @@
                 </nav>
             </div>
             <div id="WPHM-search">
-                <form action="#" method="get">
-                    <button type="submit"><i class="fa fa-search"></i></button>
+                <form action="#" method="get" role="search" autocomplete="off">
+                    <label for="WPHS-input" class="sr-only">Search Lexus</label>
+                    <input id="WPHS-input" type="search" placeholder="Search models, offers, support..." aria-controls="WPHS-results" aria-expanded="false">
+                    <button type="submit" aria-label="Search"><i class="fa fa-search"></i></button>
+                    <ul id="WPHS-results" role="listbox" hidden></ul>
                 </form>
             </div>
         </div>
     </header>
     <!-- Slider -->
     <section id="WP-slider">
-        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-ride="carousel" data-interval="6500" aria-label="Featured Lexus models">
+        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-ride="carousel" data-pause="false" data-interval="6500" aria-label="Featured Lexus models">
             <ol class="carousel-indicators">
                 <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
                 <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
